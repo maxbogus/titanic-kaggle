@@ -1,0 +1,170 @@
+# === Editor / OS ===
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+*.code-workspace
+.history/
+
+# === Python ===
+__pycache__/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# === uv / virtualenvs ===
+.venv/
+venv/
+env/
+ENV/
+
+# === Test / Coverage / Tooling caches ===
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+htmlcov/
+.coverage
+.coverage.*
+.tox/
+.cache/
+
+# === ML artifacts & predictions (generated) ===
+# Per-artifact files (regenerated each run; do NOT commit)
+ml/artifacts/*/model.joblib
+ml/artifacts/*/oof.npy
+ml/artifacts/*/model_files/
+ml/artifacts/*/features.json
+ml/artifacts/*/metrics.json
+ml/artifacts/**/model.joblib
+ml/artifacts/**/oof.npy
+ml/artifacts/**/model_files/
+ml/artifacts/**/features.json
+ml/artifacts/**/metrics.json
+ml/artifacts/**/config.json
+ml/artifacts/**/*.joblib
+ml/artifacts/**/*.npy
+ml/artifacts/**/*.json
+!ml/artifacts/active.json
+!ml/artifacts/leaderboard.json
+!ml/artifacts/.gitkeep
+ml/artifacts/**/__pycache__/
+
+# === CatBoost training output (regenerated noise) ===
+catboost_info/
+catboost_info/**
+
+# === Data (Kaggle CSVs are large, do NOT commit) ===
+data/*.csv
+data/**/*.csv
+!data/.gitkeep
+!data/README.md
+
+# === Prediction outputs (regenerated, do NOT commit) ===
+predictions/submission.csv
+predictions/*.csv
+!predictions/.gitkeep
+
+# === Kaggle CLI auth (никогда не коммитить!) ===
+.kaggle/
+*.kaggle.json
+access_token
+
+# === Secrets / Env ===
+.env
+.env.local
+.env.*.local
+.env.production
+*.pem
+*.key
+secrets/
+
+# === Logs ===
+logs/
+*.log
+
+# === OS / temporary ===
+tmp/
+temp/
+*.tmp
+*.bak
+
+# === Jupyter ===
+.ipynb_checkpoints/
+
+# === Reports / figures (generated) ===
+docs/reports/figures/*.png
+docs/reports/figures/*.pdf
+!docs/reports/figures/.gitkeep
+docs/reports/leaderboard.md
+docs/reports/leaderboard.json
+docs/reports/baseline_metrics.json
+ml/data/.cache/
+
+# === pre-commit ===
+.pre-commit-cache/
+
+# === Cline / MCP caches ===
+.cline/
+.mcp_config*
+
+# === Kaggle CLI auth (никогда не коммитить!) ===
+.kaggle/
+*.kaggle.json
+access_token
+
+# === Secrets / Env ===
+.env
+.env.local
+.env.*.local
+.env.production
+*.pem
+*.key
+secrets/
+
+# === Logs ===
+logs/
+*.log
+
+# === OS / temporary ===
+tmp/
+temp/
+*.tmp
+*.bak
+
+# === Jupyter ===
+.ipynb_checkpoints/
+
+# === Reports / figures (generated) ===
+docs/reports/figures/*.png
+docs/reports/figures/*.pdf
+!docs/reports/figures/.gitkeep
+docs/reports/leaderboard.md
+docs/reports/leaderboard.json
+docs/reports/baseline_metrics.json
+ml/data/.cache/
+
+# === pre-commit ===
+.pre-commit-cache/
+
+# === Cline / MCP caches ===
+.cline/
+.mcp_config*
