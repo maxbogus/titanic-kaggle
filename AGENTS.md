@@ -19,7 +19,7 @@
 | Toolchain | uv + ruff + mypy strict + pytest |
 | Методология | TDD (RED → GREEN → REFACTOR), EDA-first, ledger of decisions |
 | CI | make check-all (lint + typecheck + test) |
-| Repo | github.com/maxbogus/kaggle-boost (target) |
+| Repo | github.com/maxbogus/titanic-kaggle |
 
 ## Architecture
 
@@ -107,7 +107,7 @@ kaggle/
 9. **Conventional Commits:** feat:, fix:, docs:, chore(profile):, experiment:.
 10. **Ledger:** every decision (RICE > 5) -> docs/ledger/decisions.jsonl. Every submission -> submissions.jsonl.
 11. **No silent failures:** all network errors and missing resources -> explicit exit code != 0 + logger.error.
-12. **GitHub linkage:** target-repo maxbogus/kaggle-boost for GitHub Coder badge.
+12. **GitHub linkage:** repo maxbogus/titanic-kaggle for GitHub Coder badge.
 
 ## Key Files
 

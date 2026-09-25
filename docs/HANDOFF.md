@@ -44,7 +44,7 @@
 - [ ] `kaggle_boost.datasets` — публикация датасетов с README
 - [ ] `scripts/profile_audit.py` — Rich-таблица состояния профиля
 - [ ] `scripts/achievements_pull.py` + `achievements_diff.py`
-- [ ] GitHub repo `maxbogus/kaggle-boost` (публичный) → **GitHub Coder**
+- [x] ✅ GitHub repo `maxbogus/titanic-kaggle` (публичный, remote `origin` настроен, `main` синхронизирован) → **GitHub Coder**
 - [ ] Cron: `0 9 * * * cd ~/repositories/kaggle && make streak-login` → **7/30/100-Day Login Streak**
 - [ ] Learn Courses (3+ курса) → **Learner / Student**
 
@@ -67,7 +67,7 @@
 
 ## Open Questions
 
-1. Имя GitHub-репо: `kaggle-boost` или другое? (default: `kaggle-boost`)
+1. ~~Имя GitHub-репо: `kaggle-boost` или другое?~~ Решено: `maxbogus/titanic-kaggle`.
 2. Публиковать ли Kaggle Notebook из `docs/EDA_titanic.md` или собирать .ipynb отдельно?
 3. Какой второй датасет публиковать: `insurance-risk-train` или `evehicle-adoption-train`?
 4. Имеет ли смысл Titanic v3 (стэкинг, GBM семейства)? После публикации v2.
