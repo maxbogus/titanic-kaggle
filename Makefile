@@ -29,7 +29,7 @@ ACH_SNAPSHOT  := ml/cache/achievements_snapshot.json
         streak-login streak-status \
         profile-audit achievements-pull achievements-diff \
         publish-notebook publish-dataset \
-        submit submit-status \
+        submit submit-dry submit-status \
         plans-today \
         courses-track
 
@@ -113,11 +113,19 @@ publish-dataset: ## Publish dataset (DATASET=<slug>)
 submit: ## Submit predictions/submission.csv to COMP=<slug>
 	@printf "\033[36m-> submit\033[0m\n"
 	@test -n "$(COMP)" || (echo "ERROR: COMP=<slug> required" && exit 1)
+	@test -f predictions/submission.csv || (printf "\033[31m-> predictions/submission.csv missing\033[0m\n" && exit 1)
 	$(UV) run python $(SCRIPTS_DIR)/competition_submit.py --competition $(COMP)
+	@printf "\n\033[32m+ submission uploaded\033[0m\n"
 
-submit-status: ## Show recent submissions
+submit-dry: ## Validate submission.csv for COMP=<slug> without uploading
+	@printf "\033[36m-> submit-dry (validation only)\033[0m\n"
+	@test -n "$(COMP)" || (echo "ERROR: COMP=<slug> required" && exit 1)
+	$(UV) run python $(SCRIPTS_DIR)/competition_submit.py --competition $(COMP) --dry-run
+
+submit-status: ## Show last 5 submissions for COMP=<slug>
 	@printf "\033[36m-> submit-status\033[0m\n"
-	$(UV) run python $(SCRIPTS_DIR)/competition_submit.py --status
+	@test -n "$(COMP)" || (echo "ERROR: COMP=<slug> required" && exit 1)
+	$(UV) run python $(SCRIPTS_DIR)/competition_submit.py --competition $(COMP) --status
 
 plans-today: ## Show today's recommended actions from PROFILE_PLAN.md
 	@printf "\033[36m-> plans-today\033[0m\n"

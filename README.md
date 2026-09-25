@@ -31,7 +31,30 @@ make help                   # full target list
 make profile-audit          # current profile + score
 make streak-login           # touch session (cron-friendly)
 make plans-today            # recommended actions
+
+# 3. Submit a prediction to a competition (e.g. Titanic)
+make submit-dry COMP=titanic  # validate submission.csv first (no Kaggle call)
+make submit COMP=titanic      # upload + record in docs/ledger/submissions.jsonl
+make submit-status COMP=titanic  # show recent public LB scores
 ```
+
+### Titanic (Getting Started)
+
+The repo ships a local baseline for the Titanic competition:
+
+```bash
+uv run python scripts/eda_titanic.py         # → docs/EDA_titanic.md + figures
+uv run python scripts/train_titanic_baseline.py  # → predictions/submission.csv
+make submit COMP=titanic                     # upload to Kaggle
+```
+
+Public LB for the local LogReg baseline: **0.76555** (recorded 2026-09-24, 2026-09-24T19:07Z).
+Username: `8311Maxim Boguslavskiy`. Kaggle response: *"Welcome to the leaderboard! Your submission scored 0.76555."*
+
+Бейджи получены на этом submit:
+- `Competitor`
+- `Getting Started Competitor`
+
 
 ## Targets
 

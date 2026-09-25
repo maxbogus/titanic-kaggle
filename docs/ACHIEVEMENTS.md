@@ -62,7 +62,7 @@
 
 | Категория | Всего | Automatable | Уже получено |
 |---|---|---|---|
-| COMPETITION | 10 | 10 | 1 (Community) |
+| COMPETITION | 10 | 10 | **3** (Community, **Competitor**, **Getting Started Competitor**) |
 | STREAK | 12 | 4 (login) | 0 (login streak не считается, пока не запущен cron) |
 | NOTEBOOK | 11 | 7 | 0 |
 | DATASET | 6 | 6 | 0 |
@@ -70,7 +70,12 @@
 | LEARN | 6 | 3 (Learner/Student/Graduate) | 0 |
 | SOCIAL | 6 | 0 | 3 (Community, Bookmarker, Vampire) |
 | OTHER | 3 | 0 | 0 |
-| **Итого** | **61** | **30** | **4** |
+| **Итого** | **61** | **30** | **6** |
+
+> **Прогресс**: 6 / 61 = 9.8% (было 4/61 = 6.6%).
+> **Следующие в очереди**: Python Coder, Code Tagger (после публикации Titanic Notebook);
+> Dataset Creator/Documenter/Tagger (после подготовки insurance-risk-train);
+> 7-Day Login Streak (после настройки cron).
 
 > **Цель на 90 дней**: 30 автоматизируемых + 15 ручных = **~45 бейджей**
 > из 61 возможных.

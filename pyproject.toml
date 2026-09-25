@@ -15,6 +15,10 @@ dependencies = [
     "nbformat>=5.10.0",
     "pydantic>=2.8.0",
     "python-dateutil>=2.9.0",
+    "pandas[dev]>=3.0.6",
+    "scikit-learn[dev]>=1.9.1",
+    "pandas-stubs[dev]>=3.0.5.260914",
+    "matplotlib>=3.11.2",
 ]
 
 [project.optional-dependencies]
@@ -48,7 +52,7 @@ select = ["E", "F", "I", "B", "UP", "RUF"]
 ignore = ["E501"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.13"
 strict = true
 warn_unused_ignores = true
 disallow_untyped_defs = true
