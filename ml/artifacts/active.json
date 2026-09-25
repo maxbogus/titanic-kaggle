@@ -1,0 +1,8 @@
+{
+  "active": "titanic_ensemble_20260924_192647",
+  "competition": "titanic",
+  "model": "ensemble_v1",
+  "cv_accuracy": 0.844,
+  "public_lb": 0.77033,
+  "note": "Reverted to v1 as primary: v2 (CV OOF 0.8462, best_t=0.55) scored 0.76794 on public LB, BELOW v1's 0.77033. v2 features and tuning helpers are kept in the codebase for further experiments, but the Kaggle-side metric is the source of truth for which artifact is active."
+}

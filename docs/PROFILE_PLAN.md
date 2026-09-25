@@ -8,7 +8,10 @@
 - [ ] **Профиль заполнен**: фото + bio + tagline + pin -> **Stylish**, **Bookmarker** (своё)
 - [ ] Пройти **3 Learn Courses** (Intro to ML, Pandas, Data Cleaning) -> **Learner**
 - [ ] Запустить `make streak-login` в cron каждый день -> **7 Day Login Streak**
-- [ ] Опубликовать 1 EDA-ноутбук (на базе `~/Repositories/evehicle_pred/data/train.csv`) -> **Python Coder**, **Code Tagger**
+- [x] ✅ **Titanic v1** (ensemble LR+RF+GB) → public LB **0.77033** (2026-09-24) — ACTIVE
+- [x] ⚠ **Titanic v2** (threshold+ticket+multi-seed) → public LB **0.76794** (2026-09-25, regression — see F-004)
+- [x] ✅ **Competitor** + **Getting Started Competitor** бейджи
+- [ ] Опубликовать 1 EDA-ноутбук (на базе `~/Repositories/evehicle_pred/data/train.csv` или Titanic) -> **Python Coder**, **Code Tagger**
 - [ ] Опубликовать 2 датасета (EV Adoption + Insurance) с полным README -> **Dataset Creator**, **Dataset Documenter (10/10)**, **Dataset Tagger**, **API Dataset Creator**
 - [ ] 1 сабмит в `playground-series-s6e9` -> **Playground Competitor**
 
