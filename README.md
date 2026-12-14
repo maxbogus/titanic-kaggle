@@ -1,117 +1,87 @@
-# kaggle-boost
+# Kaggle Boost: Automated Profile Growth CLI
 
-> Local CLI toolkit to grow a Kaggle profile — badges, content, activity, streaks.
+A local, automated toolkit to systematically grow a Kaggle profile. It handles the mechanical overhead of badge tracking, login streak maintenance, notebook scaffolding, and competition submissions, allowing focus on actual data science and modeling.
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org)
-[![uv](https://img.shields.io/badge/managed%20by-uv-blueviolet.svg)](https://github.com/astral-sh/uv)
-[![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
-[![Type checked: mypy strict](https://img.shields.io/badge/type%20checked-mypy%20strict-blue.svg)](http://mypy-lang.org/)
+## The Problem & Solution
+A high-ranking Kaggle profile requires three parallel engines:
+1. **Content**: High-usability public notebooks and datasets.
+2. **Activity**: Daily logins, regular submissions, completed courses.
+3. **Social**: Community engagement (comments, forks, votes).
 
-## Why
+`kaggle-boost` automates the repetitive tasks. It enforces engineering rigor (TDD, strict typing) on profile management, turning ad-hoc actions into a repeatable, auditable pipeline.
 
-A Kaggle profile that ranks well is built from three machines running in parallel:
-
-1. **Content** — many public notebooks and datasets with high usability.
-2. **Activity** — daily login, regular submissions, completed courses.
-3. **Social** — Discord, comments, forks, votes.
-
-`kaggle-boost` automates the boring parts: tracking badges, touching sessions for the login streak, scaffolding notebooks from templates, and pushing content to Kaggle.
-
-## Quick start
+## Quick Start
 
 ```bash
 # 1. Setup
 cd ~/repositories/kaggle
 make install                # uv sync
-make install-kaggle         # installs Kaggle CLI
+make install-kaggle         # Install Kaggle CLI
 # Place your token at ~/.kaggle/access_token (chmod 600)
 
-# 2. Run
-make help                   # full target list
-make profile-audit          # current profile + score
-make streak-login           # touch session (cron-friendly)
-make plans-today            # recommended actions
+# 2. Daily Operations
+make help                   # View full target list
+make profile-audit          # Render current profile + achievement score
+make streak-login           # Touch session (idempotent, cron-friendly)
+make plans-today            # Get recommended actions from docs/PROFILE_PLAN.md
 
-# 3. Submit a prediction to a competition (e.g. Titanic)
-make submit-dry COMP=titanic  # validate submission.csv first (no Kaggle call)
-make submit COMP=titanic      # upload + record in docs/ledger/submissions.jsonl
-make submit-status COMP=titanic  # show recent public LB scores
+# 3. Competition Submission (e.g., Titanic)
+make submit-dry COMP=titanic  # Validate submission.csv locally (no API call)
+make submit COMP=titanic      # Upload + record in docs/ledger/submissions.jsonl
+make submit-status COMP=titanic  # Fetch recent public leaderboard scores
 ```
 
-### Titanic (Getting Started)
-
-The repo ships a local baseline for the Titanic competition:
+## Titanic Baseline (Proof of Concept)
+The repository includes a reproducible baseline for the Titanic competition:
 
 ```bash
-uv run python scripts/eda_titanic.py         # → docs/EDA_titanic.md + figures
-uv run python scripts/train_titanic_baseline.py  # → predictions/submission.csv
-make submit COMP=titanic                     # upload to Kaggle
+uv run python scripts/eda_titanic.py                # Generates docs/EDA_titanic.md + figures
+uv run python scripts/train_titanic_baseline.py     # Generates predictions/submission.csv
+make submit COMP=titanic                            # Uploads to Kaggle
 ```
+**Result**: Public LB score `0.76555` (Logistic Regression baseline, recorded 2026-09-24).  
+**Badges earned**: Competitor, Getting Started Competitor.
 
-Public LB for the local LogReg baseline: **0.76555** (recorded 2026-09-24, 2026-09-24T19:07Z).
-Username: `8311Maxim Boguslavskiy`. Kaggle response: *"Welcome to the leaderboard! Your submission scored 0.76555."*
-
-Бейджи получены на этом submit:
-- `Competitor`
-- `Getting Started Competitor`
-
-
-## Targets
-
-| Target | What it does |
-|---|---|
-| `make profile-audit` | Pull profile + render Rich table of achievements |
-| `make achievements-pull` | Snapshot current achievements |
-| `make achievements-diff` | What's new since last snapshot |
-| `make streak-login` | Touch Kaggle session (idempotent for today) |
-| `make streak-status` | Show current login-streak length |
-| `make publish-notebook NOTEBOOK=<slug>` | Publish notebook from template |
-| `make publish-dataset DATASET=<slug>` | Publish dataset with README |
-| `make submit COMP=<slug>` | Submit `predictions/submission.csv` to a competition |
-| `make plans-today` | Recommended actions from `docs/PROFILE_PLAN.md` |
-| `make check-all` | lint + typecheck + test |
+## Core Commands
+| Target | Function |
+| :--- | :--- |
+| `make profile-audit` | Pulls profile data and renders a Rich table of achievements. |
+| `make achievements-diff` | Identifies new badges acquired since the last snapshot. |
+| `make streak-status` | Displays current login-streak length. |
+| `make publish-notebook NOTEBOOK=<slug>` | Publishes a notebook from a local template. |
+| `make publish-dataset DATASET=<slug>` | Publishes a dataset with an auto-generated README. |
+| `make check-all` | Runs the full quality gate: `ruff` + `mypy strict` + `pytest`. |
 
 ## Architecture
-
-```
+Data and control flow strictly separated:
+```text
 content/  →  src/kaggle_boost/  →  scripts/  →  ml/cache/  →  docs/ledger/
-   (notebooks,     (catalog, api,      (CLI entry        (Kaggle API    (decisions,
-    datasets,       streak,             points,           responses)     findings,
-    portfolio)      publisher,          Makefile                          submissions)
-                    submit,
-                    tracker)
+(notebooks,    (catalog, api,      (CLI entry    (Kaggle API    (decisions,
+ datasets,     streak,             points,       responses)     findings,
+ portfolio)    publisher,          Makefile                     submissions)
+               submit, tracker)
 ```
+*See `AGENTS.md` for the full system map and operational rules.*
 
-See [`AGENTS.md`](AGENTS.md) for the full map and the 10 Quick Rules.
-
-## Achievements catalog
-
-We track all ~80 Kaggle badges as a static dataclass catalog:
-
+## Achievement Catalog
+The system tracks ~80 Kaggle badges via a static dataclass catalog:
 ```python
 from kaggle_boost.catalog import CATALOG, AchievementCategory
 
 notebook_badges = [a for a in CATALOG.values() if a.category == AchievementCategory.NOTEBOOK]
 ```
+Each badge defines its `slug`, `category`, `requirements`, `action` (CLI or manual), and `status_heuristic` for automated detection from the public profile.
 
-Each badge declares:
-- `slug` — canonical Kaggle name
-- `category` — competition / notebook / dataset / model / learn / streak / social
-- `requirements` — human-readable condition
-- `action` — CLI command (or `manual`) to satisfy
-- `status_heuristic` — how to detect achievement from public profile
+## Engineering Conventions
+This repository enforces production-grade standards, even for a utility tool:
+- **Conventional Commits**: `feat:`, `fix:`, `docs:`, `chore(profile):`, `experiment:`.
+- **TDD**: RED → GREEN → REFACTOR cycle enforced for every new module.
+- **Strict Typing**: `mypy strict` is mandatory; no implicit `Any`.
+- **Security**: Secrets reside *only* in `~/.kaggle/access_token`. Never committed.
+- **Memory Efficiency**: Large CSVs are never loaded into LLM context. Operations use `head -N` or optimized `pandas` chunking.
 
 ## Roadmap
-
-See [`docs/PROFILE_PLAN.md`](docs/PROFILE_PLAN.md) for the 90-day plan.
-
-## Conventions
-
-- Conventional commits: `feat:`, `fix:`, `docs:`, `chore(profile):`, `experiment:`
-- TDD: RED → GREEN → REFACTOR for every module
-- Secrets: only at `~/.kaggle/access_token`
-- Memory: never load large CSVs into LLM context — use `head -N` or pandas scripts
+See `docs/PROFILE_PLAN.md` for the detailed 90-day execution plan.
 
 ## License
-
 MIT
